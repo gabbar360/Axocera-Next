@@ -159,38 +159,38 @@ const Catalog = () => {
   return (
     <div className="min-h-screen pt-16">
       {/* Hero Section */}
-      <section className="relative h-[70vh] overflow-hidden flex items-center justify-center">
+      <section className="relative min-h-[60vh] sm:h-[70vh] overflow-hidden flex items-center justify-center">
         <img src="/assets/section-catalog.jpg" alt="Catalog" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-foreground/70 via-foreground/60 to-foreground/80"></div>
-        <div className="relative text-center space-y-8 px-4 max-w-5xl z-10">
-          <div className="space-y-4 animate-fade-in">
-            <p className="text-background/90 text-xs md:text-sm uppercase tracking-[0.4em] font-light">
+        <div className="relative text-center space-y-6 sm:space-y-8 px-4 sm:px-6 max-w-6xl z-10">
+          <div className="space-y-3 sm:space-y-4 animate-fade-in">
+            <p className="text-background/90 text-[10px] xs:text-xs sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.4em] font-light">
               Professional Product Catalogs
             </p>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-light text-background leading-tight tracking-tight">
-              Discover Our<br />Complete Range
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light text-background leading-tight tracking-tight">
+              Discover Our<br className="hidden xs:block" /><span className="xs:hidden"> </span>Complete Range
             </h1>
           </div>
           
-          <p className="text-lg md:text-xl lg:text-2xl text-background/90 max-w-3xl mx-auto font-light leading-relaxed animate-fade-in">
+          <p className="text-sm xs:text-base sm:text-lg md:text-xl lg:text-2xl text-background/90 max-w-4xl mx-auto font-light leading-relaxed animate-fade-in px-2">
             Explore comprehensive product catalogs featuring our latest collections, 
             technical specifications, and design inspirations.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8 animate-fade-in">
+          <div className="flex flex-col xs:flex-row gap-3 sm:gap-4 justify-center pt-6 sm:pt-8 animate-fade-in px-4">
             <Button 
               size="lg"
               variant="outline"
-              className="bg-transparent border-2 border-background text-background hover:bg-background hover:text-foreground uppercase tracking-wider text-sm"
+              className="bg-transparent border-2 border-background text-background hover:bg-background hover:text-foreground uppercase tracking-wider text-xs sm:text-sm w-full xs:w-auto"
             >
-              <Download className="mr-2 w-4 h-4" />
+              <Download className="mr-2 w-3 h-3 sm:w-4 sm:h-4" />
               Download All
             </Button>
             <Button 
               size="lg"
-              className="bg-background text-foreground hover:bg-background/90 uppercase tracking-wider text-sm"
+              className="bg-background text-foreground hover:bg-background/90 uppercase tracking-wider text-xs sm:text-sm w-full xs:w-auto"
             >
-              <Eye className="mr-2 w-4 h-4" />
+              <Eye className="mr-2 w-3 h-3 sm:w-4 sm:h-4" />
               Browse Online
             </Button>
           </div>
@@ -198,22 +198,22 @@ const Catalog = () => {
       </section>
 
       {/* Featured Catalogs */}
-      <section className="py-16 bg-muted/30">
+      <section className="py-12 sm:py-16 bg-muted/30">
         <div className="section-container">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 text-primary mb-4">
-              <Sparkles className="w-5 h-5" />
-              <span className="text-sm uppercase tracking-wider font-medium">Featured Collections</span>
+          <div className="text-center mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-2 text-primary mb-3 sm:mb-4">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="text-xs sm:text-sm uppercase tracking-wider font-medium">Featured Collections</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-light tracking-wide mb-4">
+            <h2 className="text-2xl xs:text-3xl sm:text-4xl font-light tracking-wide mb-3 sm:mb-4 px-4">
               Most Popular Downloads
             </h2>
-            <p className="text-muted-foreground font-light max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-muted-foreground font-light max-w-2xl mx-auto px-4">
               Our most downloaded and highly-rated catalog collections
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {featuredCatalogs.map((catalog, index) => (
               <Card key={catalog.id} className="group overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 bg-background">
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -285,10 +285,10 @@ const Catalog = () => {
           </div>
 
           {/* Search and Controls */}
-          <div className="bg-muted/30 rounded-2xl p-6 mb-8">
-            <div className="flex flex-col lg:flex-row gap-4 items-center">
+          <div className="bg-muted/30 rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
+            <div className="flex flex-col gap-4">
               {/* Search */}
-              <div className="relative flex-1 max-w-md">
+              <div className="relative w-full">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input
                   placeholder="Search catalogs, tags, or descriptions..."
@@ -299,54 +299,57 @@ const Catalog = () => {
               </div>
 
               {/* Category Filter */}
-              <div className="flex gap-2 flex-wrap">
+              <div className="flex gap-2 flex-wrap justify-center sm:justify-start">
                 {categories.map((category) => (
                   <Button
                     key={category.id}
                     variant={selectedCategory === category.id ? "default" : "outline"}
                     size="sm"
                     onClick={() => setSelectedCategory(category.id)}
-                    className="text-xs"
+                    className="text-xs flex-shrink-0"
                   >
-                    {category.name}
-                    <Badge variant="secondary" className="ml-2 text-xs">
+                    <span className="hidden xs:inline">{category.name}</span>
+                    <span className="xs:hidden">{category.name.split(' ')[0]}</span>
+                    <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs">
                       {category.count}
                     </Badge>
                   </Button>
                 ))}
               </div>
 
-              {/* Sort */}
-              <select 
-                value={sortBy} 
-                onChange={(e) => setSortBy(e.target.value)}
-                className="px-3 py-2 border rounded-md bg-background text-sm min-w-[140px]"
-              >
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
-                <option value="popular">Most Popular</option>
-                <option value="rating">Highest Rated</option>
-                <option value="name">Name A-Z</option>
-              </select>
+              {/* Sort and View Mode */}
+              <div className="flex flex-col xs:flex-row gap-3 items-center justify-between">
+                <select 
+                  value={sortBy} 
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="px-3 py-2 border rounded-md bg-background text-sm w-full xs:w-auto min-w-[140px]"
+                >
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="popular">Most Popular</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="name">Name A-Z</option>
+                </select>
 
-              {/* View Mode */}
-              <div className="flex border rounded-lg overflow-hidden">
-                <Button
-                  variant={viewMode === "grid" ? "default" : "ghost"}
-                  size="sm"
-                  onClick={() => setViewMode("grid")}
-                  className="rounded-none"
-                >
-                  <Grid3X3 className="w-4 h-4" />
-                </Button>
-                <Button
-                  variant={viewMode === "list" ? "default" : "ghost"}
-                  size="sm"
-                  onClick={() => setViewMode("list")}
-                  className="rounded-none"
-                >
-                  <List className="w-4 h-4" />
-                </Button>
+                {/* View Mode */}
+                <div className="flex border rounded-lg overflow-hidden">
+                  <Button
+                    variant={viewMode === "grid" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("grid")}
+                    className="rounded-none"
+                  >
+                    <Grid3X3 className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    variant={viewMode === "list" ? "default" : "ghost"}
+                    size="sm"
+                    onClick={() => setViewMode("list")}
+                    className="rounded-none"
+                  >
+                    <List className="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
@@ -360,7 +363,7 @@ const Catalog = () => {
 
           {/* Catalogs Grid/List */}
           {viewMode === "grid" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {filteredCatalogs.map((catalog) => (
                 <Card key={catalog.id} className="group overflow-hidden hover:shadow-xl transition-all duration-500 border-0">
                   <div className="relative aspect-[4/3] overflow-hidden">
@@ -383,11 +386,11 @@ const Catalog = () => {
                       </Badge>
                     </div>
                   </div>
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-light tracking-wide mb-2">{catalog.title}</h3>
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{catalog.description}</p>
+                  <CardContent className="p-4 sm:p-6">
+                    <h3 className="text-lg sm:text-xl font-light tracking-wide mb-2">{catalog.title}</h3>
+                    <p className="text-muted-foreground text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">{catalog.description}</p>
                     
-                    <div className="flex flex-wrap gap-1 mb-4">
+                    <div className="flex flex-wrap gap-1 mb-3 sm:mb-4">
                       {catalog.tags.slice(0, 3).map((tag, idx) => (
                         <Badge key={idx} variant="outline" className="text-xs">
                           {tag}
@@ -395,22 +398,27 @@ const Catalog = () => {
                       ))}
                     </div>
 
-                    <div className="flex justify-between text-xs text-muted-foreground mb-4">
-                      <span className="flex items-center gap-1">
+                    <div className="grid grid-cols-3 gap-1 text-[10px] xs:text-xs text-muted-foreground mb-3 sm:mb-4">
+                      <span className="flex items-center gap-1 justify-center">
                         <FileText className="w-3 h-3" />
-                        {catalog.pages} pages
+                        <span className="hidden xs:inline">{catalog.pages} pages</span>
+                        <span className="xs:hidden">{catalog.pages}p</span>
                       </span>
-                      <span>{catalog.size}</span>
-                      <span>{catalog.downloads.toLocaleString()} downloads</span>
+                      <span className="text-center">{catalog.size}</span>
+                      <span className="text-center">
+                        <span className="hidden xs:inline">{catalog.downloads.toLocaleString()} downloads</span>
+                        <span className="xs:hidden">{(catalog.downloads/1000).toFixed(1)}k</span>
+                      </span>
                     </div>
                     
                     <div className="flex gap-2">
-                      <Button size="sm" className="flex-1">
-                        <Download className="w-4 h-4 mr-2" />
-                        Download
+                      <Button size="sm" className="flex-1 text-xs">
+                        <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                        <span className="hidden xs:inline">Download</span>
+                        <span className="xs:hidden">Get</span>
                       </Button>
                       <Button size="sm" variant="outline">
-                        <Eye className="w-4 h-4" />
+                        <Eye className="w-3 h-3 sm:w-4 sm:h-4" />
                       </Button>
                     </div>
                   </CardContent>
@@ -512,19 +520,19 @@ const Catalog = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-muted/30">
-        <div className="section-container text-center space-y-8 max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-light tracking-wide">
+      <section className="py-16 sm:py-20 md:py-24 bg-muted/30">
+        <div className="section-container text-center space-y-6 sm:space-y-8 max-w-4xl mx-auto">
+          <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light tracking-wide px-4">
             Need Custom Solutions?
           </h2>
-          <p className="text-xl text-muted-foreground font-light leading-relaxed">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground font-light leading-relaxed px-4">
             Our team can create customized catalogs and product specifications tailored to your specific requirements
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Button size="lg" className="uppercase tracking-wider">
+          <div className="flex flex-col xs:flex-row gap-3 sm:gap-4 justify-center pt-4 px-4">
+            <Button size="lg" className="uppercase tracking-wider w-full xs:w-auto text-xs sm:text-sm">
               Request Custom Catalog
             </Button>
-            <Button size="lg" variant="outline" className="uppercase tracking-wider">
+            <Button size="lg" variant="outline" className="uppercase tracking-wider w-full xs:w-auto text-xs sm:text-sm">
               Contact Sales Team
             </Button>
           </div>
